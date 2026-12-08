@@ -17,6 +17,15 @@ VENCIMIENTO_PROXIMO = "POR VENCER"
 VENCIMIENTO_VENCIDO = "VENCIDO"
 VENCIMIENTO_SIN_FECHA = "SIN FECHA"
 
+ESTADO_COMPRADO = "COMPRADO"
+
+COLUMNAS_A_SUMAR = [
+    "costo_sin_plan_mensual",
+    "costo_con_plan_mensual",
+    "ahorro_mensual",
+    "ahorro_anual",
+]
+
 
 def calcular_savings_plans(savings_plans, fecha_referencia):
     """Calcula costos, ahorros y vencimientos de cada Savings Plan.
@@ -64,6 +73,45 @@ def calcular_reservas(reservas, fecha_referencia):
         )
     )
     return _agregar_ahorros_y_vencimientos(resultado, fecha_referencia)
+
+
+def separar_oportunidades(reservas):
+    """Separa las reservas compradas de las oportunidades de compra.
+
+    Args:
+        reservas: DataFrame de reservas con la columna "estado".
+
+    Returns:
+        Tupla (compradas, oportunidades). Las oportunidades son todas las
+        reservas cuyo estado no es COMPRADO.
+    """
+    es_comprada = reservas["estado"] == ESTADO_COMPRADO
+    return reservas[es_comprada], reservas[~es_comprada]
+
+
+def resumir_por_empresa(savings_plans, reservas_compradas):
+    """Suma costos y ahorros de SP y RI comprados, agrupados por empresa.
+
+    Args:
+        savings_plans: DataFrame devuelto por calcular_savings_plans.
+        reservas_compradas: Reservas compradas, ya calculadas.
+
+    Returns:
+        DataFrame con una fila por empresa, una fila final "TOTAL" y el
+        porcentaje de ahorro de cada una.
+    """
+    compromisos = pd.concat([
+        savings_plans[["empresa"] + COLUMNAS_A_SUMAR],
+        reservas_compradas[["empresa"] + COLUMNAS_A_SUMAR],
+    ])
+    resumen = compromisos.groupby("empresa", as_index=False).sum()
+    total = resumen[COLUMNAS_A_SUMAR].sum().to_frame().T
+    total.insert(0, "empresa", "TOTAL")
+    resumen = pd.concat([resumen, total], ignore_index=True)
+    resumen["porcentaje_ahorro"] = calcular_porcentaje_ahorro(
+        resumen["ahorro_mensual"], resumen["costo_sin_plan_mensual"]
+    )
+    return resumen
 
 
 def calcular_upfront_mensual(upfront, plazo_anios):

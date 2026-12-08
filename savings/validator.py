@@ -8,6 +8,7 @@ una lista de problemas encontrados, cada uno como una tupla
 import pandas as pd
 
 from savings.calculator import (
+    ESTADO_COMPRADO,
     VENCIMIENTO_PROXIMO,
     VENCIMIENTO_VENCIDO,
 )
@@ -18,7 +19,6 @@ NIVEL_AVISO = "AVISO"
 ORIGEN_SAVINGS_PLAN = "Savings Plan"
 ORIGEN_RESERVA = "Reserved Instance"
 
-ESTADO_COMPRADO = "COMPRADO"
 TOLERANCIA_PRECIO = 0.0005
 
 COLUMNAS_OBSERVACION = ["nivel", "origen", "cuenta", "referencia", "mensaje"]
