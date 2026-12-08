@@ -10,4 +10,4 @@ OpenSearch,r6g.large.search,OpenSearch,Single-AZ,1,No Upfront,0.167,0.115
 OpenSearch,r7g.large.search,OpenSearch,Single-AZ,1,No Upfront,0.178,0.123
 OpenSearch,m6g.large.search,OpenSearch,Single-AZ,1,No Upfront,0.128,0.088
 OpenSearch,t3.medium.search,OpenSearch,Single-AZ,1,No Upfront,0.073,0.060
-ElastiCache,cache.r6g.large,Redis,Multi-AZ,1,No Upfront,0.206,0.144
+ElastiCache,cache.r6g.large,Redis,Single-AZ,1,No Upfront,0.206,0.144

@@ -1,0 +1,19 @@
+{
+  "SavingsPlansUtilizationDetails": [
+    {
+      "SavingsPlanArn": "arn:aws:savingsplans::555555555555:savingsplan/sp-e-0001",
+      "Attributes": {},
+      "Utilization": {
+        "UtilizationPercentage": "100"
+      },
+      "Savings": {
+        "NetSavings": "196.50",
+        "OnDemandCostEquivalent": "890.00"
+      }
+    }
+  ],
+  "TimePeriod": {
+    "Start": "2026-11-01",
+    "End": "2026-12-01"
+  }
+}

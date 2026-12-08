@@ -1,0 +1,27 @@
+{
+  "savingsPlans": [
+    {
+      "savingsPlanId": "sp-d-0001",
+      "savingsPlanArn": "arn:aws:savingsplans::444444444444:savingsplan/sp-d-0001",
+      "description": "3 year Partial Upfront Compute",
+      "start": "2026-06-01T00:00:00.000Z",
+      "end": "2029-06-01T00:00:00.000Z",
+      "state": "active",
+      "region": "",
+      "ec2InstanceFamily": "",
+      "savingsPlanType": "Compute",
+      "paymentOption": "Partial Upfront",
+      "productTypes": [
+        "EC2",
+        "Fargate",
+        "Lambda"
+      ],
+      "currency": "USD",
+      "commitment": "0.691",
+      "upfrontPaymentAmount": "4500.0",
+      "recurringPaymentAmount": "0.520",
+      "termDurationInSeconds": 94608000,
+      "tags": {}
+    }
+  ]
+}

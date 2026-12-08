@@ -1,0 +1,84 @@
+{
+  "ReservedInstances": [
+    {
+      "ReservationName": "ri-os-logs",
+      "ReservedInstanceId": "00000000-0000-0000-0000-000000000000",
+      "ReservedInstanceOfferingId": "00000000-0000-0000-0000-000000000000",
+      "InstanceType": "r6g.xlarge.search",
+      "StartTime": "2026-04-21T00:00:00Z",
+      "Duration": 31536000,
+      "FixedPrice": 0.0,
+      "UsagePrice": 0.0,
+      "CurrencyCode": "USD",
+      "InstanceCount": 8,
+      "State": "active",
+      "PaymentOption": "NO_UPFRONT",
+      "RecurringCharges": [
+        {
+          "RecurringChargeAmount": 0.231,
+          "RecurringChargeFrequency": "Hourly"
+        }
+      ]
+    },
+    {
+      "ReservationName": "ri-os-busqueda",
+      "ReservedInstanceId": "00000000-0000-0000-0000-000000000000",
+      "ReservedInstanceOfferingId": "00000000-0000-0000-0000-000000000000",
+      "InstanceType": "r7g.large.search",
+      "StartTime": "2026-04-21T00:00:00Z",
+      "Duration": 31536000,
+      "FixedPrice": 0.0,
+      "UsagePrice": 0.0,
+      "CurrencyCode": "USD",
+      "InstanceCount": 3,
+      "State": "active",
+      "PaymentOption": "NO_UPFRONT",
+      "RecurringCharges": [
+        {
+          "RecurringChargeAmount": 0.123,
+          "RecurringChargeFrequency": "Hourly"
+        }
+      ]
+    },
+    {
+      "ReservationName": "ri-os-metricas",
+      "ReservedInstanceId": "00000000-0000-0000-0000-000000000000",
+      "ReservedInstanceOfferingId": "00000000-0000-0000-0000-000000000000",
+      "InstanceType": "m6g.large.search",
+      "StartTime": "2026-04-21T00:00:00Z",
+      "Duration": 31536000,
+      "FixedPrice": 0.0,
+      "UsagePrice": 0.0,
+      "CurrencyCode": "USD",
+      "InstanceCount": 3,
+      "State": "active",
+      "PaymentOption": "NO_UPFRONT",
+      "RecurringCharges": [
+        {
+          "RecurringChargeAmount": 0.088,
+          "RecurringChargeFrequency": "Hourly"
+        }
+      ]
+    },
+    {
+      "ReservationName": "ri-os-auditoria",
+      "ReservedInstanceId": "00000000-0000-0000-0000-000000000000",
+      "ReservedInstanceOfferingId": "00000000-0000-0000-0000-000000000000",
+      "InstanceType": "r6g.large.search",
+      "StartTime": "2026-04-21T00:00:00Z",
+      "Duration": 31536000,
+      "FixedPrice": 0.0,
+      "UsagePrice": 0.0,
+      "CurrencyCode": "USD",
+      "InstanceCount": 3,
+      "State": "active",
+      "PaymentOption": "NO_UPFRONT",
+      "RecurringCharges": [
+        {
+          "RecurringChargeAmount": 0.115,
+          "RecurringChargeFrequency": "Hourly"
+        }
+      ]
+    }
+  ]
+}

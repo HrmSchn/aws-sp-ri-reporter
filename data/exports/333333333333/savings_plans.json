@@ -1,0 +1,25 @@
+{
+  "savingsPlans": [
+    {
+      "savingsPlanId": "sp-c-0001",
+      "savingsPlanArn": "arn:aws:savingsplans::333333333333:savingsplan/sp-c-0001",
+      "description": "1 year No Upfront EC2Instance",
+      "start": "2026-01-15T00:00:00.000Z",
+      "end": "2027-01-15T00:00:00.000Z",
+      "state": "active",
+      "region": "us-east-1",
+      "ec2InstanceFamily": "m6i",
+      "savingsPlanType": "EC2Instance",
+      "paymentOption": "No Upfront",
+      "productTypes": [
+        "EC2"
+      ],
+      "currency": "USD",
+      "commitment": "0.085",
+      "upfrontPaymentAmount": "0.0",
+      "recurringPaymentAmount": "0.085",
+      "termDurationInSeconds": 31536000,
+      "tags": {}
+    }
+  ]
+}

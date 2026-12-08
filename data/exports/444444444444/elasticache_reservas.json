@@ -1,0 +1,24 @@
+{
+  "ReservedCacheNodes": [
+    {
+      "ReservedCacheNodeId": "ri-cache-sesiones",
+      "ReservedCacheNodesOfferingId": "00000000-0000-0000-0000-000000000000",
+      "CacheNodeType": "cache.r6g.large",
+      "StartTime": "2025-12-20T00:00:00.000Z",
+      "Duration": 31536000,
+      "FixedPrice": 0.0,
+      "UsagePrice": 0.0,
+      "CacheNodeCount": 2,
+      "ProductDescription": "redis",
+      "OfferingType": "No Upfront",
+      "State": "active",
+      "RecurringCharges": [
+        {
+          "RecurringChargeAmount": 0.144,
+          "RecurringChargeFrequency": "Hourly"
+        }
+      ],
+      "ReservationARN": "arn:aws:elasticache:us-east-1:444444444444:reserved-instance:ri-cache-sesiones"
+    }
+  ]
+}

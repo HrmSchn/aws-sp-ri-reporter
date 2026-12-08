@@ -1,0 +1,27 @@
+{
+  "savingsPlans": [
+    {
+      "savingsPlanId": "sp-b-0001",
+      "savingsPlanArn": "arn:aws:savingsplans::222222222222:savingsplan/sp-b-0001",
+      "description": "1 year No Upfront Compute",
+      "start": "2026-01-15T00:00:00.000Z",
+      "end": "2027-01-15T00:00:00.000Z",
+      "state": "active",
+      "region": "",
+      "ec2InstanceFamily": "",
+      "savingsPlanType": "Compute",
+      "paymentOption": "No Upfront",
+      "productTypes": [
+        "EC2",
+        "Fargate",
+        "Lambda"
+      ],
+      "currency": "USD",
+      "commitment": "1.380",
+      "upfrontPaymentAmount": "0.0",
+      "recurringPaymentAmount": "1.380",
+      "termDurationInSeconds": 31536000,
+      "tags": {}
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+cuenta,empresa,ambiente,nombre_reserva,nombre_instancia,fecha_inicio,plazo_anios,estado,servicio,tipo_instancia,motor,edicion,licencia,multi_az,cantidad,pago,upfront,precio_on_demand_hora,precio_reservado_hora,owner
+Cuenta E,Banca Norte,PROD,ri-rds-pagos,db-pagos-prod,,1,NO COMPRADO,RDS,db.r6g.xlarge,PostgreSQL,,,Multi-AZ,1,No Upfront,0,,,Equipo Datos
+Cuenta E,Banca Norte,QA,ri-os-qa,os-qa,,1,NO COMPRADO,OpenSearch,t3.medium.search,OpenSearch,,,Single-AZ,1,No Upfront,0,,,Equipo Datos

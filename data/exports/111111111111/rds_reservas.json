@@ -1,0 +1,48 @@
+{
+  "ReservedDBInstances": [
+    {
+      "ReservedDBInstanceId": "ri-rds-ventas",
+      "ReservedDBInstancesOfferingId": "00000000-0000-0000-0000-000000000000",
+      "DBInstanceClass": "db.r5.large",
+      "StartTime": "2026-02-05T00:00:00.000Z",
+      "Duration": 31536000,
+      "FixedPrice": 0.0,
+      "UsagePrice": 0.0,
+      "CurrencyCode": "USD",
+      "DBInstanceCount": 2,
+      "ProductDescription": "postgresql",
+      "OfferingType": "No Upfront",
+      "MultiAZ": false,
+      "State": "active",
+      "RecurringCharges": [
+        {
+          "RecurringChargeAmount": 0.164,
+          "RecurringChargeFrequency": "Hourly"
+        }
+      ],
+      "ReservedDBInstanceArn": "arn:aws:rds:us-east-1:111111111111:ri:ri-rds-ventas"
+    },
+    {
+      "ReservedDBInstanceId": "ri-rds-catalogo",
+      "ReservedDBInstancesOfferingId": "00000000-0000-0000-0000-000000000000",
+      "DBInstanceClass": "db.m5.xlarge",
+      "StartTime": "2026-03-18T00:00:00.000Z",
+      "Duration": 31536000,
+      "FixedPrice": 0.0,
+      "UsagePrice": 0.0,
+      "CurrencyCode": "USD",
+      "DBInstanceCount": 1,
+      "ProductDescription": "mysql",
+      "OfferingType": "No Upfront",
+      "MultiAZ": true,
+      "State": "active",
+      "RecurringCharges": [
+        {
+          "RecurringChargeAmount": 0.448,
+          "RecurringChargeFrequency": "Hourly"
+        }
+      ],
+      "ReservedDBInstanceArn": "arn:aws:rds:us-east-1:111111111111:ri:ri-rds-catalogo"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+id_cuenta,cuenta,empresa,ambiente,owner,comprador
+111111111111,Cuenta A,Retail Sur,PROD,Equipo Plataforma,Comprador A
+222222222222,Cuenta B,Retail Sur,PROD,Equipo Plataforma,Comprador A
+333333333333,Cuenta C,Banca Norte,PROD,Equipo Datos,Comprador A
+444444444444,Cuenta D,Logistica Este,PROD,Equipo Logistica,Comprador B
+555555555555,Cuenta E,Banca Norte,PROD,Equipo Datos,Comprador B

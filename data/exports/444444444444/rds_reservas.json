@@ -1,0 +1,26 @@
+{
+  "ReservedDBInstances": [
+    {
+      "ReservedDBInstanceId": "ri-rds-oracle",
+      "ReservedDBInstancesOfferingId": "00000000-0000-0000-0000-000000000000",
+      "DBInstanceClass": "db.m5.2xlarge",
+      "StartTime": "2026-05-10T00:00:00.000Z",
+      "Duration": 94608000,
+      "FixedPrice": 6000.0,
+      "UsagePrice": 0.0,
+      "CurrencyCode": "USD",
+      "DBInstanceCount": 1,
+      "ProductDescription": "oracle-se2(li)",
+      "OfferingType": "Partial Upfront",
+      "MultiAZ": true,
+      "State": "active",
+      "RecurringCharges": [
+        {
+          "RecurringChargeAmount": 1.42,
+          "RecurringChargeFrequency": "Hourly"
+        }
+      ],
+      "ReservedDBInstanceArn": "arn:aws:rds:us-east-1:444444444444:ri:ri-rds-oracle"
+    }
+  ]
+}
