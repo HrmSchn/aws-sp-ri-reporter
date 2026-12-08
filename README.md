@@ -77,11 +77,57 @@ python main.py --savings-plans mis_sp.csv --reservas mis_ri.csv \
 |---|---|---|
 | `--savings-plans` | CSV de Savings Plans | `data/savings_plans.csv` |
 | `--reservas` | CSV de Reserved Instances | `data/reserved_instances.csv` |
+| `--exports` | Carpeta con exports de AWS CLI (reemplaza a los dos anteriores) | — |
+| `--cuentas` | CSV con los datos de cada cuenta (con `--exports`) | `data/cuentas.csv` |
+| `--oportunidades` | CSV con reservas no compradas (con `--exports`) | `data/oportunidades.csv` |
 | `--precios` | CSV con el catálogo de precios | `data/catalogo_precios.csv` |
 | `--salida` | Excel a generar | `output/reporte_sp_ri.xlsx` |
 | `--fecha` | Fecha para evaluar vencimientos (AAAA-MM-DD) | hoy |
 
 `python main.py --help` muestra la ayuda.
+
+### Desde exports de AWS (sin carga manual)
+
+En lugar de cargar los CSV a mano, el programa puede leer los JSON que
+devuelve [AWS CLI](https://docs.aws.amazon.com/cli/). Se arma una
+carpeta por cuenta, con el ID de la cuenta como nombre:
+
+```
+exports/
+└── 111111111111/
+    ├── savings_plans.json          ← aws savingsplans describe-savings-plans
+    ├── sp_utilizacion.json         ← aws ce get-savings-plans-utilization-details
+    ├── rds_reservas.json           ← aws rds describe-reserved-db-instances
+    ├── opensearch_reservas.json    ← aws opensearch describe-reserved-instances
+    └── elasticache_reservas.json   ← aws elasticache describe-reserved-cache-nodes
+```
+
+Todos los archivos son opcionales: cada cuenta tiene solo los de los
+servicios que usa. Para generarlos, se agrega `--output json` al
+comando y se redirige la salida, por ejemplo:
+
+```bash
+aws rds describe-reserved-db-instances --output json > exports/111111111111/rds_reservas.json
+```
+
+Después:
+
+```bash
+python main.py --exports data/exports
+```
+
+- **De AWS** salen las fechas, el plazo, la forma de pago, la cantidad,
+  el precio reservado, el commit de cada Savings Plan y su costo
+  On-Demand equivalente. Solo se importan los compromisos activos.
+- **El precio On-Demand** de las reservas se toma del catálogo de
+  precios, como en el modo CSV.
+- **Lo que AWS no conoce** se carga una sola vez en `cuentas.csv`
+  (nombre, empresa, ambiente, owner y comprador de cada cuenta), y las
+  reservas que todavía no se compraron, en `oportunidades.csv`.
+
+> ⚠️ Los exports de `data/exports/` son **ficticios**: tienen el formato
+> de AWS CLI pero datos inventados. Los exports reales contienen IDs y
+> ARN de cuentas: no deben subirse al repositorio.
 
 ### Ejemplo de salida
 
@@ -185,12 +231,14 @@ aws-sp-ri-reporter/
 ├── savings/                 # Paquete propio
 │   ├── __init__.py
 │   ├── loader.py            # Lectura y validación de formato de los CSV
+│   ├── importer.py          # Conversión de exports de AWS CLI
 │   ├── pricing.py           # Búsqueda de precios en el catálogo
 │   ├── calculator.py        # Costos, ahorros, vencimientos y resumen
 │   ├── validator.py         # Reglas de detección de inconsistencias
 │   ├── report.py            # Tablas en consola y exportación a Excel
 │   └── formatting.py        # Formato de números (1.234,56)
 ├── data/                    # Datos de ejemplo (ficticios)
+│   └── exports/             # Exports de AWS CLI de ejemplo, por cuenta
 ├── output/                  # Reportes generados (ignorado por git)
 ├── requirements.txt         # Dependencias del programa
 └── requirements-dev.txt     # Herramientas de desarrollo (flake8, pydocstyle)
@@ -199,8 +247,14 @@ aws-sp-ri-reporter/
 Cada módulo tiene una sola responsabilidad, y el flujo de datos es lineal:
 
 ```
-loader → pricing → calculator → validator → report
+loader (CSV) ─┐
+              ├→ pricing → calculator → validator → report
+importer (AWS)┘
 ```
+
+`loader` e `importer` entregan exactamente las mismas columnas, por eso
+el resto del programa no sabe ni necesita saber de dónde vienen los
+datos.
 
 ## Calidad del código
 
@@ -221,6 +275,9 @@ pydocstyle main.py savings/
   vencimiento o el formato de salida.
 - Detección automática de oportunidades a partir del uso On-Demand
   exportado de Cost Explorer.
+- Generar los exports directamente desde Python con `boto3` (la
+  librería oficial de AWS), en modo solo lectura.
+- Una interfaz web con Streamlit para usar el programa sin terminal.
 
 ## Autor
 
