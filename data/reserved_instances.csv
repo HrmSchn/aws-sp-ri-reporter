@@ -1,11 +1,11 @@
 cuenta,empresa,ambiente,nombre_reserva,nombre_instancia,fecha_inicio,plazo_anios,estado,servicio,tipo_instancia,motor,edicion,licencia,multi_az,cantidad,pago,upfront,precio_on_demand_hora,precio_reservado_hora,owner
-Cuenta A,Retail Sur,PROD,ri-rds-ventas,db-ventas-prod,2026-02-05,1,COMPRADO,RDS,db.r5.large,PostgreSQL,,,Single-AZ,2,No Upfront,0,0.250,0.164,Equipo Plataforma
-Cuenta A,Retail Sur,PROD,ri-rds-catalogo,db-catalogo-prod,2026-03-18,1,COMPRADO,RDS,db.m5.xlarge,MySQL,,,Multi-AZ,1,No Upfront,0,0.684,0.448,Equipo Plataforma
-Cuenta C,Banca Norte,PROD,ri-os-logs,os-logs-prod,2026-04-21,1,COMPRADO,OpenSearch,r6g.xlarge.search,OpenSearch,,,Single-AZ,8,No Upfront,0,0.335,0.231,Equipo Datos
-Cuenta C,Banca Norte,PROD,ri-os-busqueda,os-busqueda-prod,2026-04-21,1,COMPRADO,OpenSearch,r7g.large.search,OpenSearch,,,Single-AZ,3,No Upfront,0,0.178,0.123,Equipo Datos
-Cuenta C,Banca Norte,PROD,ri-os-metricas,os-metricas-prod,2026-04-21,1,COMPRADO,OpenSearch,m6g.large.search,OpenSearch,,,Single-AZ,3,No Upfront,0,0.128,0.088,Equipo Datos
+Cuenta A,Retail Sur,PROD,ri-rds-ventas,db-ventas-prod,2026-02-05,1,COMPRADO,RDS,db.r5.large,PostgreSQL,,,Single-AZ,2,No Upfront,0,,,Equipo Plataforma
+Cuenta A,Retail Sur,PROD,ri-rds-catalogo,db-catalogo-prod,2026-03-18,1,COMPRADO,RDS,db.m5.xlarge,MySQL,,,Multi-AZ,1,No Upfront,0,,,Equipo Plataforma
+Cuenta C,Banca Norte,PROD,ri-os-logs,os-logs-prod,2026-04-21,1,COMPRADO,OpenSearch,r6g.xlarge.search,OpenSearch,,,Single-AZ,8,No Upfront,0,,,Equipo Datos
+Cuenta C,Banca Norte,PROD,ri-os-busqueda,os-busqueda-prod,2026-04-21,1,COMPRADO,OpenSearch,r7g.large.search,OpenSearch,,,Single-AZ,3,No Upfront,0,,,Equipo Datos
+Cuenta C,Banca Norte,PROD,ri-os-metricas,os-metricas-prod,2026-04-21,1,COMPRADO,OpenSearch,m6g.large.search,OpenSearch,,,Single-AZ,3,No Upfront,0,,,Equipo Datos
 Cuenta C,Banca Norte,PROD,ri-os-auditoria,os-auditoria-prod,2026-04-21,1,COMPRADO,OpenSearch,r6g.large.search,OpenSearch,,,Single-AZ,3,No Upfront,0,0.167,0.211,Equipo Datos
-Cuenta D,Logistica Este,PROD,ri-cache-sesiones,cache-sesiones-prod,2025-12-20,1,COMPRADO,ElastiCache,cache.r6g.large,Redis,,,Multi-AZ,2,No Upfront,0,0.206,0.144,Equipo Logistica
-Cuenta D,Logistica Este,PROD,ri-rds-oracle,db-oracle-prod,2026-05-10,3,COMPRADO,RDS,db.m5.2xlarge,Oracle,Standard Edition 2,License Included,Multi-AZ,1,Partial Upfront,6000,2.736,1.420,Equipo Logistica
-Cuenta E,Banca Norte,PROD,ri-rds-pagos,db-pagos-prod,,1,NO COMPRADO,RDS,db.r6g.xlarge,PostgreSQL,,,Multi-AZ,1,No Upfront,0,0.952,0.619,Equipo Datos
-Cuenta E,Banca Norte,QA,ri-os-qa,os-qa,,1,NO COMPRADO,OpenSearch,t3.medium.search,OpenSearch,,,Single-AZ,1,No Upfront,0,0.073,0.060,Equipo Datos
+Cuenta D,Logistica Este,PROD,ri-cache-sesiones,cache-sesiones-prod,2025-12-20,1,COMPRADO,ElastiCache,cache.r6g.large,Redis,,,Multi-AZ,2,No Upfront,0,,,Equipo Logistica
+Cuenta D,Logistica Este,PROD,ri-rds-oracle,db-oracle-prod,2026-05-10,3,COMPRADO,RDS,db.m5.2xlarge,Oracle,Standard Edition 2,License Included,Multi-AZ,1,Partial Upfront,6000,,,Equipo Logistica
+Cuenta E,Banca Norte,PROD,ri-rds-pagos,db-pagos-prod,,1,NO COMPRADO,RDS,db.r6g.xlarge,PostgreSQL,,,Multi-AZ,1,No Upfront,0,,,Equipo Datos
+Cuenta E,Banca Norte,QA,ri-os-qa,os-qa,,1,NO COMPRADO,OpenSearch,t3.medium.search,OpenSearch,,,Single-AZ,1,No Upfront,0,,,Equipo Datos

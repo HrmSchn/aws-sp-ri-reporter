@@ -61,6 +61,24 @@ COLUMNAS_NUMERICAS_RESERVAS = [
     "precio_reservado_hora",
 ]
 
+COLUMNAS_CATALOGO_PRECIOS = [
+    "servicio",
+    "tipo_instancia",
+    "motor",
+    "multi_az",
+    "plazo_anios",
+    "pago",
+    "precio_on_demand_hora",
+    "precio_reservado_hora",
+]
+
+COLUMNAS_NUMERICAS_CATALOGO_PRECIOS = [
+    "plazo_anios",
+    "precio_on_demand_hora",
+    "precio_reservado_hora",
+]
+
+COLUMNAS_FECHA = ["fecha_inicio"]
 FORMATO_FECHA = "%Y-%m-%d"
 
 
@@ -82,7 +100,10 @@ def cargar_savings_plans(ruta):
             formato inválido.
     """
     return _cargar_csv(
-        ruta, COLUMNAS_SAVINGS_PLANS, COLUMNAS_NUMERICAS_SAVINGS_PLANS
+        ruta,
+        COLUMNAS_SAVINGS_PLANS,
+        COLUMNAS_NUMERICAS_SAVINGS_PLANS,
+        COLUMNAS_FECHA,
     )
 
 
@@ -90,7 +111,8 @@ def cargar_reservas(ruta):
     """Carga el archivo CSV de Reserved Instances.
 
     Las reservas en estado NO COMPRADO pueden no tener fecha de inicio;
-    en ese caso la fecha queda vacía (NaT).
+    en ese caso la fecha queda vacía (NaT). Los precios por hora también
+    pueden quedar vacíos para completarlos luego desde el catálogo.
 
     Args:
         ruta: Ruta al archivo CSV.
@@ -102,15 +124,40 @@ def cargar_reservas(ruta):
         ErrorDeDatos: Si el archivo no existe, está vacío o tiene un
             formato inválido.
     """
-    return _cargar_csv(ruta, COLUMNAS_RESERVAS, COLUMNAS_NUMERICAS_RESERVAS)
+    return _cargar_csv(
+        ruta, COLUMNAS_RESERVAS, COLUMNAS_NUMERICAS_RESERVAS, COLUMNAS_FECHA
+    )
 
 
-def _cargar_csv(ruta, columnas_requeridas, columnas_numericas):
+def cargar_catalogo_precios(ruta):
+    """Carga el catálogo de precios por hora de AWS.
+
+    Args:
+        ruta: Ruta al archivo CSV del catálogo.
+
+    Returns:
+        DataFrame con un precio On-Demand y uno reservado por combinación
+        de servicio, tipo de instancia, motor, Multi-AZ, plazo y pago.
+
+    Raises:
+        ErrorDeDatos: Si el archivo no existe, está vacío o tiene un
+            formato inválido.
+    """
+    return _cargar_csv(
+        ruta,
+        COLUMNAS_CATALOGO_PRECIOS,
+        COLUMNAS_NUMERICAS_CATALOGO_PRECIOS,
+    )
+
+
+def _cargar_csv(ruta, columnas_requeridas, columnas_numericas,
+                columnas_fecha=()):
     """Lee un CSV y valida sus columnas, fechas y valores numéricos."""
     ruta = Path(ruta)
     datos = _leer_archivo(ruta)
     _validar_columnas(datos, columnas_requeridas, ruta)
-    datos["fecha_inicio"] = _convertir_fechas(datos["fecha_inicio"], ruta)
+    for columna in columnas_fecha:
+        datos[columna] = _convertir_fechas(datos[columna], ruta)
     for columna in columnas_numericas:
         datos[columna] = _convertir_numeros(datos[columna], columna, ruta)
     return datos

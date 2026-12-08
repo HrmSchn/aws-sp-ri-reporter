@@ -1,0 +1,13 @@
+servicio,tipo_instancia,motor,multi_az,plazo_anios,pago,precio_on_demand_hora,precio_reservado_hora
+RDS,db.r5.large,PostgreSQL,Single-AZ,1,No Upfront,0.250,0.164
+RDS,db.m5.xlarge,MySQL,Multi-AZ,1,No Upfront,0.684,0.448
+RDS,db.m5.2xlarge,Oracle,Multi-AZ,3,Partial Upfront,2.736,1.420
+RDS,db.r6g.xlarge,PostgreSQL,Multi-AZ,1,No Upfront,0.952,0.619
+RDS,db.r6g.xlarge,PostgreSQL,Multi-AZ,3,No Upfront,0.952,0.467
+OpenSearch,r6g.xlarge.search,OpenSearch,Single-AZ,1,No Upfront,0.335,0.231
+OpenSearch,r6g.xlarge.search,OpenSearch,Single-AZ,3,No Upfront,0.335,0.172
+OpenSearch,r6g.large.search,OpenSearch,Single-AZ,1,No Upfront,0.167,0.115
+OpenSearch,r7g.large.search,OpenSearch,Single-AZ,1,No Upfront,0.178,0.123
+OpenSearch,m6g.large.search,OpenSearch,Single-AZ,1,No Upfront,0.128,0.088
+OpenSearch,t3.medium.search,OpenSearch,Single-AZ,1,No Upfront,0.073,0.060
+ElastiCache,cache.r6g.large,Redis,Multi-AZ,1,No Upfront,0.206,0.144
