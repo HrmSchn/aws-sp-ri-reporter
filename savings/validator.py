@@ -37,7 +37,11 @@ def validar_savings_plans(savings_plans):
     """
     observaciones = []
     for plan in savings_plans.itertuples(index=False):
-        problemas = _revisar_ahorro(plan) + _revisar_vencimiento(plan)
+        problemas = (
+            _revisar_costo_on_demand(plan)
+            + _revisar_ahorro(plan)
+            + _revisar_vencimiento(plan)
+        )
         observaciones += _agregar_contexto(
             problemas, ORIGEN_SAVINGS_PLAN, plan.cuenta, plan.tipo_sp
         )
@@ -81,6 +85,17 @@ def _agregar_contexto(problemas, origen, cuenta, referencia):
         }
         for nivel, mensaje in problemas
     ]
+
+
+def _revisar_costo_on_demand(plan):
+    """Marca como error los Savings Plans sin costo On-Demand."""
+    if pd.isna(plan.costo_on_demand_mensual):
+        return [(
+            NIVEL_ERROR,
+            "Sin costo On-Demand: falta en el CSV o en el export de "
+            "utilización de la cuenta.",
+        )]
+    return []
 
 
 def _revisar_ahorro(fila):

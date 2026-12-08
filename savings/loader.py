@@ -78,6 +78,15 @@ COLUMNAS_NUMERICAS_CATALOGO_PRECIOS = [
     "precio_reservado_hora",
 ]
 
+COLUMNAS_CUENTAS = [
+    "id_cuenta",
+    "cuenta",
+    "empresa",
+    "ambiente",
+    "owner",
+    "comprador",
+]
+
 COLUMNAS_FECHA = ["fecha_inicio"]
 FORMATO_FECHA = "%Y-%m-%d"
 
@@ -150,6 +159,28 @@ def cargar_catalogo_precios(ruta):
     )
 
 
+def cargar_cuentas(ruta):
+    """Carga el CSV que relaciona cada ID de cuenta de AWS con sus datos.
+
+    Todas las columnas se leen como texto para no perder los ceros a la
+    izquierda de los IDs de cuenta (por ejemplo, 012345678901).
+
+    Args:
+        ruta: Ruta al archivo CSV de cuentas.
+
+    Returns:
+        Diccionario {id_cuenta: {"cuenta": ..., "empresa": ..., ...}}.
+
+    Raises:
+        ErrorDeDatos: Si el archivo no existe, está vacío o le faltan
+            columnas.
+    """
+    ruta = Path(ruta)
+    cuentas = _leer_archivo(ruta, tipos=str)
+    _validar_columnas(cuentas, COLUMNAS_CUENTAS, ruta)
+    return cuentas.set_index("id_cuenta").to_dict("index")
+
+
 def _cargar_csv(ruta, columnas_requeridas, columnas_numericas,
                 columnas_fecha=()):
     """Lee un CSV y valida sus columnas, fechas y valores numéricos."""
@@ -163,10 +194,10 @@ def _cargar_csv(ruta, columnas_requeridas, columnas_numericas,
     return datos
 
 
-def _leer_archivo(ruta):
+def _leer_archivo(ruta, tipos=None):
     """Lee el CSV y traduce los errores de lectura a ErrorDeDatos."""
     try:
-        return pd.read_csv(ruta)
+        return pd.read_csv(ruta, dtype=tipos)
     except FileNotFoundError:
         raise ErrorDeDatos(f"No se encontró el archivo: {ruta}") from None
     except pd.errors.EmptyDataError:

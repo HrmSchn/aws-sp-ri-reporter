@@ -1,11 +1,13 @@
 """Genera el reporte de estado de Savings Plans y Reserved Instances.
 
-Lee los CSV de entrada, completa los precios desde el catálogo, calcula
-costos y ahorros, valida los datos y muestra el resultado en consola y
-en un archivo Excel.
+Los datos de entrada pueden venir de CSV cargados a mano o de los
+exports JSON de AWS CLI. El programa completa los precios desde el
+catálogo, calcula costos y ahorros, valida los datos y muestra el
+resultado en consola y en un archivo Excel.
 
 Uso:
     python main.py
+    python main.py --exports data/exports
     python main.py --fecha 2026-12-31 --salida output/diciembre.xlsx
 """
 
@@ -20,9 +22,11 @@ from savings.calculator import (
     resumir_por_empresa,
     separar_oportunidades,
 )
+from savings.importer import importar_exports
 from savings.loader import (
     ErrorDeDatos,
     cargar_catalogo_precios,
+    cargar_cuentas,
     cargar_reservas,
     cargar_savings_plans,
 )
@@ -55,6 +59,22 @@ def leer_argumentos():
         help="CSV de Reserved Instances (por defecto: %(default)s)",
     )
     parser.add_argument(
+        "--exports",
+        help="Carpeta con los exports de AWS CLI, una subcarpeta por "
+             "cuenta. Si se indica, reemplaza a --savings-plans y "
+             "--reservas.",
+    )
+    parser.add_argument(
+        "--cuentas", default="data/cuentas.csv",
+        help="CSV con los datos de cada cuenta, para usar con --exports "
+             "(por defecto: %(default)s)",
+    )
+    parser.add_argument(
+        "--oportunidades", default="data/oportunidades.csv",
+        help="CSV con reservas no compradas, para usar con --exports "
+             "(por defecto: %(default)s)",
+    )
+    parser.add_argument(
         "--precios", default="data/catalogo_precios.csv",
         help="CSV con el catálogo de precios (por defecto: %(default)s)",
     )
@@ -70,6 +90,34 @@ def leer_argumentos():
     return parser.parse_args()
 
 
+def cargar_compromisos(argumentos):
+    """Carga los Savings Plans y las reservas desde CSV o desde exports.
+
+    Con exports, las reservas compradas salen de AWS y las oportunidades
+    (reservas todavía no compradas) del CSV indicado en --oportunidades,
+    porque AWS no las conoce.
+
+    Args:
+        argumentos: Namespace devuelto por leer_argumentos.
+
+    Returns:
+        Tupla (savings_plans, reservas) sin calcular.
+
+    Raises:
+        ErrorDeDatos: Si algún archivo de entrada es inválido.
+    """
+    if not argumentos.exports:
+        return (
+            cargar_savings_plans(argumentos.savings_plans),
+            cargar_reservas(argumentos.reservas),
+        )
+    cuentas = cargar_cuentas(argumentos.cuentas)
+    savings_plans, reservas = importar_exports(argumentos.exports, cuentas)
+    oportunidades = cargar_reservas(argumentos.oportunidades)
+    return savings_plans, pd.concat([reservas, oportunidades],
+                                    ignore_index=True)
+
+
 def generar_reporte(argumentos):
     """Ejecuta el proceso completo de carga, cálculo, validación y salida.
 
@@ -81,12 +129,10 @@ def generar_reporte(argumentos):
         ErrorDeExportacion: Si no se puede escribir el Excel.
     """
     catalogo = cargar_catalogo_precios(argumentos.precios)
-    savings_plans = calcular_savings_plans(
-        cargar_savings_plans(argumentos.savings_plans), argumentos.fecha
-    )
+    savings_plans, reservas = cargar_compromisos(argumentos)
+    savings_plans = calcular_savings_plans(savings_plans, argumentos.fecha)
     reservas = calcular_reservas(
-        completar_precios(cargar_reservas(argumentos.reservas), catalogo),
-        argumentos.fecha,
+        completar_precios(reservas, catalogo), argumentos.fecha
     )
     compradas, oportunidades = separar_oportunidades(reservas)
     resumen = resumir_por_empresa(savings_plans, compradas)
