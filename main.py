@@ -27,7 +27,11 @@ from savings.loader import (
     cargar_savings_plans,
 )
 from savings.pricing import completar_precios
-from savings.report import ErrorDeExportacion, exportar_excel, mostrar_en_consola
+from savings.report import (
+    ErrorDeExportacion,
+    exportar_excel,
+    mostrar_en_consola,
+)
 from savings.validator import validar_reservas, validar_savings_plans
 
 

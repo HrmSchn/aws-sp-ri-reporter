@@ -18,6 +18,7 @@ from savings.calculator import (
     VENCIMIENTO_PROXIMO,
     VENCIMIENTO_VENCIDO,
 )
+from savings.formatting import formatear_numero
 from savings.validator import NIVEL_AVISO, NIVEL_ERROR
 
 ENCABEZADOS = {
@@ -209,20 +210,6 @@ def exportar_excel(ruta, resumen, savings_plans, reservas, oportunidades,
         raise ErrorDeExportacion(
             f"No se pudo escribir {ruta}. ¿Está abierto en Excel?"
         ) from None
-
-
-def formatear_numero(valor, decimales):
-    """Formatea un número con separadores argentinos (1.234,56).
-
-    Args:
-        valor: Número a formatear.
-        decimales: Cantidad de decimales a mostrar.
-
-    Returns:
-        El número como texto con punto de miles y coma decimal.
-    """
-    texto = f"{valor:,.{decimales}f}"
-    return texto.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
 def _crear_tabla(titulo, datos, columnas):

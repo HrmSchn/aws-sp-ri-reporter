@@ -1,1 +1,1 @@
-"""Paquete para calcular y reportar ahorros de Savings Plans y Reserved Instances de AWS."""
+"""Cálculo y reporte de ahorros de Savings Plans y Reserved Instances."""

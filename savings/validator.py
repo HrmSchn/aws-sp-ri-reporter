@@ -12,6 +12,7 @@ from savings.calculator import (
     VENCIMIENTO_PROXIMO,
     VENCIMIENTO_VENCIDO,
 )
+from savings.formatting import formatear_numero
 
 NIVEL_ERROR = "ERROR"
 NIVEL_AVISO = "AVISO"
@@ -89,7 +90,7 @@ def _revisar_ahorro(fila):
     return [(
         NIVEL_ERROR,
         f"No genera ahorro: el costo con plan supera al costo sin plan "
-        f"por {-fila.ahorro_mensual:.2f} USD/mes.",
+        f"por {formatear_numero(-fila.ahorro_mensual, 2)} USD/mes.",
     )]
 
 
@@ -133,8 +134,9 @@ def _revisar_precios_contra_catalogo(reserva):
         if _precios_difieren(cargado, catalogo):
             problemas.append((
                 NIVEL_AVISO,
-                f"Precio {tipo_precio} cargado ({cargado:.3f}) distinto "
-                f"al del catálogo ({catalogo:.3f}).",
+                f"Precio {tipo_precio} cargado "
+                f"({formatear_numero(cargado, 3)}) distinto al del "
+                f"catálogo ({formatear_numero(catalogo, 3)}).",
             ))
     return problemas
 
