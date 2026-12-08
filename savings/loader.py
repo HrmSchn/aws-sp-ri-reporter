@@ -1,0 +1,157 @@
+"""Carga y validación de formato de los archivos de entrada en CSV.
+
+Este módulo solo se ocupa de leer los archivos y verificar que tengan
+las columnas y los tipos de datos esperados. Los cálculos de costos y
+ahorros se hacen en otros módulos del paquete.
+"""
+
+from pathlib import Path
+
+import pandas as pd
+
+COLUMNAS_SAVINGS_PLANS = [
+    "cuenta",
+    "empresa",
+    "fecha_inicio",
+    "plazo_anios",
+    "tipo_sp",
+    "pago",
+    "upfront",
+    "commit_hora",
+    "costo_on_demand_mensual",
+    "owner",
+    "comprador",
+]
+
+COLUMNAS_NUMERICAS_SAVINGS_PLANS = [
+    "plazo_anios",
+    "upfront",
+    "commit_hora",
+    "costo_on_demand_mensual",
+]
+
+COLUMNAS_RESERVAS = [
+    "cuenta",
+    "empresa",
+    "ambiente",
+    "nombre_reserva",
+    "nombre_instancia",
+    "fecha_inicio",
+    "plazo_anios",
+    "estado",
+    "servicio",
+    "tipo_instancia",
+    "motor",
+    "edicion",
+    "licencia",
+    "multi_az",
+    "cantidad",
+    "pago",
+    "upfront",
+    "precio_on_demand_hora",
+    "precio_reservado_hora",
+    "owner",
+]
+
+COLUMNAS_NUMERICAS_RESERVAS = [
+    "plazo_anios",
+    "cantidad",
+    "upfront",
+    "precio_on_demand_hora",
+    "precio_reservado_hora",
+]
+
+FORMATO_FECHA = "%Y-%m-%d"
+
+
+class ErrorDeDatos(Exception):
+    """Error de formato o de contenido en un archivo de entrada."""
+
+
+def cargar_savings_plans(ruta):
+    """Carga el archivo CSV de Savings Plans.
+
+    Args:
+        ruta: Ruta al archivo CSV.
+
+    Returns:
+        DataFrame con los Savings Plans, con fechas y números convertidos.
+
+    Raises:
+        ErrorDeDatos: Si el archivo no existe, está vacío o tiene un
+            formato inválido.
+    """
+    return _cargar_csv(
+        ruta, COLUMNAS_SAVINGS_PLANS, COLUMNAS_NUMERICAS_SAVINGS_PLANS
+    )
+
+
+def cargar_reservas(ruta):
+    """Carga el archivo CSV de Reserved Instances.
+
+    Las reservas en estado NO COMPRADO pueden no tener fecha de inicio;
+    en ese caso la fecha queda vacía (NaT).
+
+    Args:
+        ruta: Ruta al archivo CSV.
+
+    Returns:
+        DataFrame con las reservas, con fechas y números convertidos.
+
+    Raises:
+        ErrorDeDatos: Si el archivo no existe, está vacío o tiene un
+            formato inválido.
+    """
+    return _cargar_csv(ruta, COLUMNAS_RESERVAS, COLUMNAS_NUMERICAS_RESERVAS)
+
+
+def _cargar_csv(ruta, columnas_requeridas, columnas_numericas):
+    """Lee un CSV y valida sus columnas, fechas y valores numéricos."""
+    ruta = Path(ruta)
+    datos = _leer_archivo(ruta)
+    _validar_columnas(datos, columnas_requeridas, ruta)
+    datos["fecha_inicio"] = _convertir_fechas(datos["fecha_inicio"], ruta)
+    for columna in columnas_numericas:
+        datos[columna] = _convertir_numeros(datos[columna], columna, ruta)
+    return datos
+
+
+def _leer_archivo(ruta):
+    """Lee el CSV y traduce los errores de lectura a ErrorDeDatos."""
+    try:
+        return pd.read_csv(ruta)
+    except FileNotFoundError:
+        raise ErrorDeDatos(f"No se encontró el archivo: {ruta}") from None
+    except pd.errors.EmptyDataError:
+        raise ErrorDeDatos(f"El archivo está vacío: {ruta}") from None
+
+
+def _validar_columnas(datos, columnas_requeridas, ruta):
+    """Verifica que el CSV tenga todas las columnas requeridas."""
+    faltantes = [
+        columna for columna in columnas_requeridas
+        if columna not in datos.columns
+    ]
+    if faltantes:
+        raise ErrorDeDatos(
+            f"Faltan columnas en {ruta.name}: {', '.join(faltantes)}"
+        )
+
+
+def _convertir_fechas(columna, ruta):
+    """Convierte una columna de texto a fechas con formato AAAA-MM-DD."""
+    try:
+        return pd.to_datetime(columna, format=FORMATO_FECHA)
+    except ValueError as error:
+        raise ErrorDeDatos(f"Fecha inválida en {ruta.name}: {error}") from None
+
+
+def _convertir_numeros(columna, nombre_columna, ruta):
+    """Convierte una columna a valores numéricos."""
+    try:
+        return pd.to_numeric(columna)
+    except ValueError as error:
+        raise ErrorDeDatos(
+            f"Valor no numérico en la columna '{nombre_columna}' "
+            f"de {ruta.name}: {error}"
+        ) from None
